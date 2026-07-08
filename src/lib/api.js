@@ -60,3 +60,7 @@ export function detectFallacy({ text }) {
 export function crossExamine({ argument, history }) {
   return callEdgeFunction('cross-examine', { argument, history })
 }
+
+export function evaluateVersusDebate({ topic, proArgument, consArgument }) {
+  return callEdgeFunction('versus-debate', { topic, proArgument, consArgument })
+}

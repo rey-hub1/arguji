@@ -60,7 +60,7 @@ export default function Login() {
               onChange={(e) => setEmail(e.target.value)}
               required
               className="rounded-xl border border-line bg-surface px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent"
-              placeholder="reyno  @arguji.com"
+              placeholder="reyno@arguji.com"
             />
           </div>
 

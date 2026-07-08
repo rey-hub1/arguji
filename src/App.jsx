@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Routes, Route, NavLink, useNavigate } from 'react-router-dom'
+import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from './contexts/AuthContext'
 import ArgumentForm from './components/ArgumentForm'
 import DefenseForm from './components/DefenseForm'
@@ -12,6 +12,8 @@ import DebatePractice from './components/DebatePractice'
 import ArgumentBuilder from './components/ArgumentBuilder'
 import FallacyDetector from './components/FallacyDetector'
 import CrossExamination from './components/CrossExamination'
+import VersusMode from './components/VersusMode'
+import LandingPage from './components/LandingPage'
 import { challengeArgument, defendArgument } from './lib/api'
 import { loadArchive, saveCase, nextCaseNumber } from './lib/archive'
 
@@ -71,12 +73,16 @@ function ThemeToggle({ dark, onToggle }) {
 }
 
 function ModeTabs() {
+  const location = useLocation()
+  if (location.pathname === '/') return null
+
   const tabs = [
-    { path: '/', label: 'Uji Argumen' },
+    { path: '/uji', label: 'Uji Argumen' },
     { path: '/practice', label: 'Latihan Debat' },
     { path: '/build', label: 'Bangun Argumen' },
     { path: '/fallacy', label: 'Deteksi Fallacy' },
     { path: '/crossexam', label: 'Interogasi' },
+    { path: '/versus', label: 'Versus' },
   ]
   return (
     <div className="flex flex-wrap gap-1.5">
@@ -84,7 +90,7 @@ function ModeTabs() {
         <NavLink
           key={t.path}
           to={t.path}
-          end={t.path === '/'}
+          end={false}
           className={({ isActive }) =>
             `rounded-full border px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest transition-colors ${
               isActive
@@ -184,7 +190,7 @@ function App() {
   }
 
   function handleLoadCase(entry) {
-    navigate('/')
+    navigate('/uji')
     caseSession.current += 1
     setLoading(false)
     setError(null)
@@ -205,7 +211,7 @@ function App() {
           <div className="flex-1 bg-[color-mix(in_srgb,var(--surface)_92%,var(--ink)_8%)]" />
         </div>
 
-        <header className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 pb-8 pt-10 sm:px-8">
+        <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 pb-8 pt-10 sm:px-8">
           <div className="flex items-center gap-4">
             <CaseSeal />
             <div>
@@ -243,7 +249,7 @@ function App() {
           </div>
         </header>
 
-        <main className="mx-auto flex max-w-3xl flex-col gap-6 px-5 pb-24 sm:px-8">
+        <main className="mx-auto flex max-w-5xl flex-col gap-6 px-5 pb-24 sm:px-8">
           <ModeTabs />
 
           {showArchive && (
@@ -251,11 +257,13 @@ function App() {
           )}
 
           <Routes>
+            <Route path="/" element={<LandingPage />} />
             <Route path="/practice" element={<DebatePractice />} />
             <Route path="/build" element={<ArgumentBuilder />} />
             <Route path="/fallacy" element={<FallacyDetector />} />
             <Route path="/crossexam" element={<CrossExamination />} />
-            <Route path="/" element={
+            <Route path="/versus" element={<VersusMode />} />
+            <Route path="/uji" element={
               <>
                 <div className="perforated rounded-b-2xl border border-t-0 border-line bg-surface px-6 py-7 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] sm:px-9 sm:py-9">
             <p
@@ -370,7 +378,7 @@ function App() {
           </Routes>
         </main>
 
-        <footer className="mx-auto max-w-3xl px-5 pb-10 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/35 sm:px-8">
+        <footer className="mx-auto max-w-5xl px-5 pb-10 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/35 sm:px-8">
           Diproses oleh majelis AI · bukan nasihat hukum sungguhan
         </footer>
 
