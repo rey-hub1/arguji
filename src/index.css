@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F6EFE4;         /* kertas dossier */
+  --ink: #201512;
+  --surface: #FBF6EC;    /* kartu kertas terang */
+  --line: #D8C6AC;
+  --accent: #B91C2C;     /* merah bendera / tinta stempel */
+  --accent-soft: #F3DAD4;
+  --accent-ink: #7A1420;
+
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+.dark {
+  --bg: #17100E;          /* map kulit tua sangat gelap */
+  --ink: #F3E9DD;
+  --surface: #241814;
+  --line: #4A342A;
+  --accent: #E8515F;
+  --accent-soft: #3A1B1C;
+  --accent-ink: #F4A5AC;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, #fff 5%, transparent) 1px, transparent 0);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* garis perforasi ala kertas berkas yang disobek */
+.perforated {
+  position: relative;
+}
+.perforated::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--ink) 25%, transparent) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.35) rotate(var(--stamp-rot, -6deg));
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.95) rotate(var(--stamp-rot, -6deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--stamp-rot, -6deg));
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes needle-sweep {
+  from { transform: rotate(-90deg); }
+}
+
+.animate-stamp-in {
+  animation: stamp-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
