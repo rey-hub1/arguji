@@ -211,12 +211,12 @@ function App() {
           <div className="flex-1 bg-[color-mix(in_srgb,var(--surface)_92%,var(--ink)_8%)]" />
         </div>
 
-        <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 pb-8 pt-10 sm:px-8">
+        <header className="mx-auto flex max-w-5xl flex-col gap-4 px-5 pb-8 pt-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="flex items-center gap-4">
             <CaseSeal />
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-ink/50">
-                Berkas Perkara {activeCase?.caseNumber ?? 'Belum Terdaftar'}
+                Sesi {activeCase?.caseNumber ?? 'Belum Dimulai'}
               </p>
               <h1
                 className="text-4xl leading-none tracking-tight sm:text-5xl"
@@ -236,7 +236,7 @@ function App() {
                   : 'border-line bg-surface text-ink/60 hover:border-accent/50'
               }`}
             >
-              Arsip{archive.length > 0 ? ` (${archive.length})` : ''}
+              Riwayat{archive.length > 0 ? ` (${archive.length})` : ''}
             </button>
             <ThemeToggle dark={dark} onToggle={() => setDark((d) => !d)} />
             <button
@@ -270,7 +270,7 @@ function App() {
               className="mb-6 max-w-xl text-lg italic leading-snug text-ink/80"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              "Setiap argumen yang diajukan akan diuji, ditimbang, dan ditantang tanpa ampun."
+              "Lempar argumenmu ke sini — bakal diuji, ditimbang, dan ditantang tanpa ampun."
             </p>
 
             <ArgumentForm onSubmit={handleSubmit} loading={loading} />
@@ -282,13 +282,13 @@ function App() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
               </span>
-              Berkas sedang diperiksa majelis AI...
+              AI lagi meriksa argumen kamu...
             </div>
           )}
 
           {error && !loading && (
             <div className="animate-rise-in rounded-xl border-2 border-accent bg-accent-soft px-5 py-4 font-mono text-sm text-accent-ink">
-              <span className="font-semibold uppercase tracking-wide">Ditolak Panitera — </span>
+              <span className="font-semibold uppercase tracking-wide">Gagal — </span>
               {error}
             </div>
           )}
@@ -324,13 +324,13 @@ function App() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
                   </span>
-                  Majelis menimbang pembelaan...
+                  AI lagi mikirin pembelaan kamu...
                 </div>
               )}
 
               {defenseError && !defending && (
                 <div className="animate-rise-in rounded-xl border-2 border-accent bg-accent-soft px-5 py-4 font-mono text-sm text-accent-ink">
-                  <span className="font-semibold uppercase tracking-wide">Ditolak Panitera — </span>
+                  <span className="font-semibold uppercase tracking-wide">Gagal — </span>
                   {defenseError}
                 </div>
               )}
@@ -359,7 +359,7 @@ function App() {
                     strengthsLabel="Pembelaan yang Diterima"
                   />
                   {round2.challenges?.length > 0 ? (
-                    <ChallengeList title="Masih Digugat" challenges={round2.challenges} />
+                    <ChallengeList title="Belum Terjawab" challenges={round2.challenges} />
                   ) : (
                     <div className="animate-rise-in rounded-xl border border-line bg-surface px-5 py-4 font-mono text-sm text-ink/70">
                       <span className="font-semibold uppercase tracking-wide text-accent">

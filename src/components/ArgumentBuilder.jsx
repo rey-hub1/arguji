@@ -49,7 +49,7 @@ export default function ArgumentBuilder() {
     <div className="flex flex-col gap-6">
       <div className="perforated rounded-b-2xl border border-t-0 border-line bg-surface px-6 py-7 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] sm:px-9 sm:py-9">
         <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.25em] text-ink/50">
-          Nota Pembelaan Awal
+          Bantu Susun Argumen
         </p>
         <p
           className="mb-6 max-w-xl text-lg italic leading-snug text-ink/80"
@@ -66,7 +66,7 @@ export default function ArgumentBuilder() {
               htmlFor="claim"
               className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-ink/50"
             >
-              Klaim Mentah
+              Klaim kamu
             </label>
             <div className="relative rounded-md border border-line bg-[repeating-linear-gradient(var(--surface),var(--surface)_31px,color-mix(in_srgb,var(--line)_60%,transparent)_32px)]">
               <div className="pointer-events-none absolute bottom-0 left-9 top-0 w-px bg-accent/25" />
@@ -90,7 +90,7 @@ export default function ArgumentBuilder() {
             disabled={loading || !claim.trim()}
             className="group relative overflow-hidden rounded-md border-2 border-accent bg-accent px-6 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-surface transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-ink/30"
           >
-            {loading ? 'Pengacara sedang menyusun…' : 'Bangun Argumen'}
+            {loading ? 'Lagi disusun…' : 'Bangun Argumen'}
           </button>
         </form>
       </div>
@@ -101,13 +101,13 @@ export default function ArgumentBuilder() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
           </span>
-          Pengacara AI sedang menyusun pembelaan...
+          AI lagi nyusun argumen buat kamu...
         </div>
       )}
 
       {error && !loading && (
         <div className="animate-rise-in rounded-xl border-2 border-accent bg-accent-soft px-5 py-4 font-mono text-sm text-accent-ink">
-          <span className="font-semibold uppercase tracking-wide">Ditolak Panitera — </span>
+          <span className="font-semibold uppercase tracking-wide">Gagal — </span>
           {error}
         </div>
       )}
@@ -116,7 +116,7 @@ export default function ArgumentBuilder() {
         <div className="animate-rise-in flex flex-col gap-6">
           <div className="rounded-2xl border border-line bg-surface px-6 py-7 sm:px-8">
             <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.25em] text-ink/50">
-              Klaim yang Dipahami
+              Klaim Kamu, Versi Rapi
             </p>
             <blockquote
               className="max-w-md border-l-2 border-accent/40 pl-4 text-lg italic leading-snug text-ink"

@@ -61,6 +61,8 @@ ATURAN PERTANYAAN CHALLENGE:
 - Setiap pertanyaan harus spesifik terhadap isi argumen ini — dilarang pertanyaan generik yang bisa dipakai untuk argumen apa pun.
 - Field "why" menyebutkan secara eksplisit jenis kelemahan yang disasar (mis. "generalisasi berlebihan", "asumsi tanpa data", "mengabaikan kontra-contoh X").
 
+GAYA BAHASA: santai dan blak-blakan kayak temen ngobrol yang mikirnya tajam — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku ("sehubungan dengan", "sebagaimana dimaksud"). Tetap kritis dan tegas, cuma jangan kaku.
+
 FORMAT OUTPUT — balas HANYA JSON valid, tanpa markdown/code fence/teks lain, dengan schema persis:
 {
   "stance": "pro" | "cons",
@@ -85,6 +87,8 @@ CARA MENILAI PEMBELAAN:
 KALIBRASI stance_score (0-100, 0 = sepenuhnya cons, 100 = sepenuhnya pro):
 - 0-20: argumen runtuh; 21-40: kelemahan dominan; 41-59: berimbang; 60-79: cukup kuat; 80-100: kokoh.
 Tentukan stance_score DULU, baru turunkan "stance" darinya ("pro" jika >=50, "cons" jika <50).
+
+GAYA BAHASA: santai dan blak-blakan kayak temen ngobrol yang mikirnya tajam — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku ("sehubungan dengan", "sebagaimana dimaksud"). Tetap kritis dan tegas, cuma jangan kaku.
 
 FORMAT OUTPUT — balas HANYA JSON valid, tanpa markdown/code fence/teks lain, dengan schema persis:
 {

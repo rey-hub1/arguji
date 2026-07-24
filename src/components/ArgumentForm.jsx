@@ -19,7 +19,7 @@ export default function ArgumentForm({ onSubmit, loading }) {
           htmlFor="argument"
           className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-ink/50"
         >
-          Pernyataan yang diajukan
+          Argumen kamu
         </label>
 
         <div className="relative rounded-md border border-line bg-[repeating-linear-gradient(var(--surface),var(--surface)_31px,color-mix(in_srgb,var(--line)_60%,transparent)_32px)]">
@@ -41,7 +41,7 @@ export default function ArgumentForm({ onSubmit, loading }) {
 
       <div>
         <div className="mb-2 flex items-baseline justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-ink/50">
-          <span>Tingkat interogasi</span>
+          <span>Mau digempur berapa pertanyaan?</span>
           <span className="text-sm font-semibold tracking-normal text-accent">{numChallenges} pertanyaan</span>
         </div>
         <div className="flex items-center gap-1">
@@ -68,7 +68,7 @@ export default function ArgumentForm({ onSubmit, loading }) {
         disabled={loading || !argument.trim()}
         className="group relative overflow-hidden rounded-md border-2 border-accent bg-accent px-6 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-surface transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-ink/30"
       >
-        {loading ? 'Memproses berkas…' : 'Ajukan untuk Diuji'}
+        {loading ? 'Lagi diproses…' : 'Uji Argumen Ini'}
       </button>
     </form>
   )

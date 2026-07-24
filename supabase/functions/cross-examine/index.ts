@@ -46,7 +46,9 @@ ATURAN UMUM:
 - Kalau HISTORY kosong (ini pertanyaan pertama): baca ARGUMEN AWAL user, langsung lontarkan pertanyaan interogasi pertama yang menyasar kelemahan paling mencolok. "reaction" boleh dikosongkan ("").
 - Kalau HISTORY tidak kosong: baca jawaban TERAKHIR user dulu. Isi "reaction" 1 kalimat singkat, tajam, skeptis — akui kalau jawabannya kuat, tekan lebih keras kalau lemah atau menghindar.
 - Setiap pertanyaan baru harus MEMBANGUN dari jawaban terakhir — kejar celah yang baru terbuka, jangan mengulang sudut yang sudah pernah ditanyakan.
-- Kamu boleh menekan, tapi jangan strawman — serang argumen yang benar-benar disampaikan user.`
+- Kamu boleh menekan, tapi jangan strawman — serang argumen yang benar-benar disampaikan user.
+
+GAYA BAHASA: santai dan blak-blakan kayak temen ngobrol yang mikirnya tajam — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku. Tetap kritis dan tegas, cuma jangan kaku.`
 
   if (!wantVerdict) {
     return `${base}

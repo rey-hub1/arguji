@@ -1,4 +1,4 @@
-export default function ChallengeList({ challenges, title = 'Titik yang Digugat' }) {
+export default function ChallengeList({ challenges, title = 'Pertanyaan Buat Kamu' }) {
   if (!challenges?.length) return null
 
   return (

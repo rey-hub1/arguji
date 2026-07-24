@@ -2,7 +2,7 @@ export default function ArchiveList({ cases, activeId, onSelect }) {
   if (!cases.length) {
     return (
       <div className="rounded-2xl border border-dashed border-line bg-surface/60 px-5 py-5 text-center font-mono text-xs uppercase tracking-widest text-ink/40">
-        Arsip masih kosong — belum ada perkara yang diuji.
+        Belum ada riwayat — belum ada argumen yang kamu uji.
       </div>
     )
   }
@@ -10,7 +10,7 @@ export default function ArchiveList({ cases, activeId, onSelect }) {
   return (
     <div className="rounded-2xl border border-line bg-surface px-5 py-5">
       <h3 className="mb-3 font-mono text-[11px] uppercase tracking-[0.25em] text-ink/50">
-        Arsip Perkara ({cases.length})
+        Riwayat ({cases.length})
       </h3>
       <ul className="flex max-h-80 flex-col gap-2 overflow-y-auto pr-1">
         {cases.map((c) => {

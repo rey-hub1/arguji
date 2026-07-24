@@ -67,8 +67,8 @@ export default function DefenseForm({ challenges, onSubmit, loading }) {
           className="rounded-md border-2 border-accent bg-transparent px-6 py-3 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-accent transition-all hover:bg-accent hover:text-surface active:scale-[0.98] disabled:cursor-not-allowed disabled:border-line disabled:text-ink/30 disabled:hover:bg-transparent"
         >
           {loading
-            ? 'Majelis menimbang…'
-            : `Ajukan Pembelaan (${answeredCount}/${challenges.length} terjawab)`}
+            ? 'AI lagi mikir…'
+            : `Kirim Pembelaan (${answeredCount}/${challenges.length} terjawab)`}
         </button>
       </form>
     </div>

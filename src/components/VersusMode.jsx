@@ -163,7 +163,7 @@ export default function VersusMode() {
             disabled={loading || !proArgument.trim() || !consArgument.trim()}
             className="group relative mt-2 overflow-hidden rounded-md border-2 border-accent bg-accent px-6 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-surface transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-ink/30"
           >
-            {loading ? 'Juri AI sedang menilai...' : 'Adu Argumen'}
+            {loading ? 'AI lagi menilai...' : 'Adu Argumen'}
           </button>
         </form>
       </div>
@@ -174,13 +174,13 @@ export default function VersusMode() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent" />
           </span>
-          Majelis sedang menimbang kedua argumen...
+          AI lagi nimbang dua argumen ini...
         </div>
       )}
 
       {error && !loading && (
         <div className="animate-rise-in rounded-xl border-2 border-accent bg-accent-soft px-5 py-4 font-mono text-sm text-accent-ink">
-          <span className="font-semibold uppercase tracking-wide">Ditolak Panitera — </span>
+          <span className="font-semibold uppercase tracking-wide">Gagal — </span>
           {error}
         </div>
       )}

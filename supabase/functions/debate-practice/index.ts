@@ -50,6 +50,8 @@ KALIBRASI persuasion_score (0-100):
 - Kalau stance_match false: WAJIB 0.
 - Kalau stance_match true: 0-20 argumen sangat lemah atau klise; 21-40 argumen dasar tanpa bukti kuat; 41-59 argumen cukup dengan beberapa poin kuat; 60-79 argumen kuat dan meyakinkan; 80-100 argumen tajam, sulit dibantah.
 
+GAYA BAHASA: santai dan blak-blakan kayak pelatih yang asik diajak ngobrol — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku. Tetap jujur dan tajam soal kekuatan/kelemahan argumen, cuma jangan kaku.
+
 FORMAT OUTPUT — balas HANYA JSON valid, tanpa markdown/code fence/teks lain, dengan schema persis:
 {
   "on_topic": boolean,

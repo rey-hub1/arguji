@@ -76,17 +76,17 @@ export default function CrossExamination() {
 
   const loadingLabel =
     history.length === 0
-      ? 'Jaksa sedang membaca argumen dan menyiapkan pertanyaan pertama...'
+      ? 'AI lagi baca argumen kamu dan nyiapin pertanyaan pertama...'
       : history.length >= MAX_ROUNDS
-        ? 'Jaksa sedang menyusun vonis akhir...'
-        : 'Jaksa sedang menyusun pertanyaan lanjutan...'
+        ? 'AI lagi nyusun vonis akhir...'
+        : 'AI lagi nyusun pertanyaan lanjutan...'
 
   return (
     <div className="flex flex-col gap-6">
       {!started && (
         <div className="perforated rounded-b-2xl border border-t-0 border-line bg-surface px-6 py-7 shadow-[0_18px_40px_-24px_rgba(0,0,0,0.35)] sm:px-9 sm:py-9">
           <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.25em] text-ink/50">
-            Pemeriksaan Silang
+            Interogasi
           </p>
           <p
             className="mb-6 max-w-xl text-lg italic leading-snug text-ink/80"
@@ -103,7 +103,7 @@ export default function CrossExamination() {
                 htmlFor="crossexam-argument"
                 className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.25em] text-ink/50"
               >
-                Argumen yang Diinterogasi
+                Argumen kamu
               </label>
               <div className="relative rounded-md border border-line bg-[repeating-linear-gradient(var(--surface),var(--surface)_31px,color-mix(in_srgb,var(--line)_60%,transparent)_32px)]">
                 <div className="pointer-events-none absolute bottom-0 left-9 top-0 w-px bg-accent/25" />
@@ -127,7 +127,7 @@ export default function CrossExamination() {
               disabled={loading || !argument.trim()}
               className="group relative overflow-hidden rounded-md border-2 border-accent bg-accent px-6 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-surface transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:border-line disabled:bg-transparent disabled:text-ink/30"
             >
-              {loading ? 'Memulai sesi…' : 'Mulai Interogasi'}
+              {loading ? 'Lagi mulai…' : 'Mulai Interogasi'}
             </button>
           </form>
         </div>
@@ -250,7 +250,7 @@ export default function CrossExamination() {
 
       {error && !loading && (
         <div className="animate-rise-in rounded-xl border-2 border-accent bg-accent-soft px-5 py-4 font-mono text-sm text-accent-ink">
-          <span className="font-semibold uppercase tracking-wide">Ditolak Panitera — </span>
+          <span className="font-semibold uppercase tracking-wide">Gagal — </span>
           {error}
         </div>
       )}
