@@ -50,7 +50,7 @@ ATURAN:
 - Tetap jujur: kalau klaim punya kelemahan nyata, hadapi di "anticipated_attacks", jangan disembunyikan atau dipoles jadi seolah tidak ada.
 - Premis dan bukti harus spesifik terhadap klaim ini, bukan template generik.
 
-GAYA BAHASA: santai dan blak-blakan kayak temen yang jago debat lagi bantuin kamu — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku. Tetap tajam dan meyakinkan, cuma jangan kaku.
+GAYA BAHASA: untuk field "claim_summary", "why" di premises, "what_to_find", "attack", dan "rebuttal" — WAJIB santai kayak temen ngobrol langsung ke kamu, bukan bahasa laporan resmi. Pakai "kamu", boleh kontraksi ("nggak", "gitu", "banget"), DILARANG frasa kaku ala laporan ("terlepas dari", "dengan demikian", "sehubungan dengan"). Field "polished_argument" BEDA: itu memang harus ditulis sebagai argumen persuasif yang meyakinkan (boleh pakai gaya penulisan yang lebih rapi/berbobot kalau itu yang bikin argumennya kuat) — bukan obrolan santai.
 
 FORMAT OUTPUT — balas HANYA JSON valid, tanpa markdown/code fence/teks lain, dengan schema persis:
 {

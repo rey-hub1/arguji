@@ -48,7 +48,7 @@ ATURAN UMUM:
 - Setiap pertanyaan baru harus MEMBANGUN dari jawaban terakhir — kejar celah yang baru terbuka, jangan mengulang sudut yang sudah pernah ditanyakan.
 - Kamu boleh menekan, tapi jangan strawman — serang argumen yang benar-benar disampaikan user.
 
-GAYA BAHASA: santai dan blak-blakan kayak temen ngobrol yang mikirnya tajam — bukan bahasa laporan resmi atau birokratis. Boleh pakai "kamu", kontraksi santai ("nggak", "gitu"), hindari kosakata kaku. Tetap kritis dan tegas, cuma jangan kaku.`
+GAYA BAHASA: WAJIB santai kayak ngobrol langsung ke kamu, bukan bahasa laporan resmi. Pakai "kamu", boleh kontraksi ("nggak", "gitu", "banget"), kalimat nggak usah panjang-panjang. DILARANG pakai frasa kaku ala laporan ("terlepas dari", "dengan demikian", "sehubungan dengan", "sebagaimana dimaksud", "hal ini menunjukkan"). Ini berlaku untuk SEMUA field teks (reaction, next_question, pressure_point, verdict). Tetap kritis dan tegas, cuma jangan kaku.`
 
   if (!wantVerdict) {
     return `${base}

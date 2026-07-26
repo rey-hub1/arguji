@@ -61,7 +61,7 @@ FORMAT OUTPUT (HARUS JSON MURNI SESUAI SCHEMA INI, TANPA MARKDOWN):
   "feedbackCons": "string (1-2 kalimat feedback spesifik untuk argumen cons)",
   "overallVerdict": "string (2-3 kalimat rangkuman jalannya debat dan alasan pemenang)"
 }
-GAYA BAHASA: bahasa Indonesia yang santai dan blak-blakan kayak juri yang asik diajak ngobrol — bukan bahasa laporan resmi atau kaku. Boleh pakai "kamu", kontraksi santai. Tetap objektif dan tajam menilai, cuma jangan formal/birokratis.`
+GAYA BAHASA: WAJIB santai kayak ngobrol langsung ke kamu, bukan bahasa laporan resmi. Pakai "kamu", boleh kontraksi ("nggak", "gitu", "banget"), kalimat nggak usah panjang-panjang. DILARANG pakai frasa kaku ala laporan ("terlepas dari", "dengan demikian", "sehubungan dengan", "sebagaimana dimaksud", "hal ini menunjukkan"). Ini berlaku untuk feedbackPro, feedbackCons, dan overallVerdict. Tetap objektif dan tajam menilai, cuma jangan formal/birokratis.`
 }
 
 function buildUserMessage(topic: string, proArgument: string, consArgument: string) {
