@@ -1,16 +1,30 @@
-# React + Vite
+# Arguji
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Arguji membantu kamu melatih cara menyusun dan mempertahankan argumen. Masukkan klaim untuk mendapat sanggahan, susun balasan, atau pilih topik untuk latihan debat. Penilaian AI berfungsi sebagai bahan latihan.
 
-Currently, two official plugins are available:
+- **Uji Argumen** mengajukan sanggahan dan menilai jawabanmu.
+- **Debat** dan **Versus** mengevaluasi satu posisi atau membandingkan posisi pro dan kontra.
+- **Bangun Argumen**, **Deteksi Sesat Pikir**, dan **Pemeriksaan Silang** membantu meninjau isi dan alur penalaran.
+- Riwayat latihan disimpan di browser melalui `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Menjalankan frontend
 
-## React Compiler
+Siapkan Node.js 20.19 atau 22.12 ke atas dan proyek Supabase sendiri.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm ci
+cp .env.example .env
+```
 
-## Expanding the Oxlint configuration
+Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` dari proyek Supabase milikmu di `.env`. Jalankan `npm run dev` dan buka [http://localhost:5173](http://localhost:5173). Buat akun dengan email dan kata sandi di Supabase Auth untuk masuk.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Menyiapkan evaluasi AI
+
+`supabase/functions/` berisi enam Edge Functions yang memanggil DeepSeek. Tautkan Supabase CLI ke proyekmu sendiri, lalu [terapkan Edge Functions](https://supabase.com/docs/guides/functions/deploy). Simpan `DEEPSEEK_API_KEY` di [secrets Edge Functions](https://supabase.com/docs/guides/functions/secrets). Frontend hanya memakai kunci `anon` publik Supabase.
+
+```bash
+npm run lint
+npm run build
+```
+
+Arguji memakai React, Vite, dan Supabase. [Lisensi MIT](LICENSE).
